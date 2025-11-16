@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Insight Markers",
+  "version": "0.1.0",
+  "description": "Analyse la page courante et expose des marqueurs fonctionnels et métier en temps réel.",
+  "permissions": [
+    "scripting",
+    "storage",
+    "activeTab",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Insight Markers"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/index.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/index.js",
+        "content/extractors/*.js",
+        "content/detectors/*.js",
+        "content/normalizer.js",
+        "shared/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
+
